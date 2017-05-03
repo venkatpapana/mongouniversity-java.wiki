@@ -1,2 +1,2 @@
 1. db.messages.aggregate([{$project:{From: '$headers.From', To:'$headers.To'}}, {$unwind: "$To"}, {$match: {"From": "andrew.fastow@enron.com", "To":"jeff.skilling@enron.com"  }}, { $group: { _id : null,  count : {$sum : 1} }} ])
-
+2. db.messages.aggregate([{$project:{From: '$headers.From', To:'$headers.To'}}, {$unwind: "$To"}, {$group: {_id:{From: "$From", _id: "$_id"}, To: {$addToSet: "$To"} }}, {$unwind: "$To"}, {$group: {_id: {From: "$_id.From", To: $To}, Count: {$sum: 1}}} , {$sort: {"$Count"}} ]);
